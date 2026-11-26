@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "German OPGG Refresh",
+  "version": "1.0.0",
+  "description": "Pulsa Actualizar al visitar un perfil de League of Legends en OP.GG.",
+  "content_scripts": [{
+    "matches": ["https://op.gg/*", "https://www.op.gg/*"],
+    "js": ["actualizar.js"],
+    "run_at": "document_idle"
+  }]
+}

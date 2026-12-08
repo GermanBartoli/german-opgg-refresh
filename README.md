@@ -3,7 +3,7 @@
 <p align="center"><strong>Actualizá el perfil que estás viendo en OP.GG, incluso cuando cambiás de jugador en la misma pestaña.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/german-opgg-refresh/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/german-opgg-refresh?label=versión&amp;style=flat-square&amp;color=285f9e" alt="Última versión publicada" /></a>
+  <a href="https://github.com/GermanBartoli/german-opgg-refresh/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/german-opgg-refresh?label=versi%C3%B3n&amp;style=flat-square&amp;color=285f9e" alt="Última versión publicada" /></a>
   <img src="https://img.shields.io/badge/Proyecto-Manifest%20V3-285f9e?style=flat-square" alt="Proyecto · Manifest V3" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Chrome%20y%20Edge-285f9e?style=flat-square" alt="Función · Chrome y Edge" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Actualizaci%C3%B3n%20de%20perfiles-285f9e?style=flat-square" alt="Función · Actualización de perfiles" />

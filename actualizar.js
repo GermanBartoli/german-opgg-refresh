@@ -7,6 +7,25 @@
     return texto.normalize("NFC").toLowerCase();
   }
 
+  // Solo aceptamos la abreviatura que el servidor confirmó al abrir el documento.
+  // En los cambios de jugador la cabecera anterior puede permanecer unos instantes.
+  function leerAbreviaturaInicial() {
+    const titulo = document.querySelector("#content-header h1")?.textContent.trim();
+    const partes = titulo?.match(/^([^#]+)#([^#]+)$/);
+    if (!partes || !partes[1].includes(" ")) return null;
+    const url = location.origin + location.pathname;
+    const navegacion = performance.getEntriesByType("navigation")[0];
+    if (navegacion?.name.split(/[?#]/, 1)[0] !== url ||
+        document.querySelector('link[rel="canonical"]')?.href !== url) return null;
+    return {
+      ruta: location.pathname,
+      corto: normalizar(partes[1].replaceAll(" ", "") + "-" + partes[2]),
+      completo: normalizar(partes[1] + "-" + partes[2])
+    };
+  }
+
+  const inicial = leerAbreviaturaInicial();
+
   function comprobar() {
     pendiente = false;
     const ruta = location.pathname.match(/^\/(?:[\w-]+\/)?lol\/summoners\/([^/]+)\/([^/]+)/i);
@@ -18,6 +37,7 @@
         return;
       }
     }
+    if (inicial?.ruta === location.pathname && inicial.corto === perfil) perfil = inicial.completo;
     const clave = ruta && ruta[1] + "/" + perfil;
     if (clave !== visita) {
       visita = clave;

@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 test("Solo actualiza una vez por visita y espera a que coincida el nuevo jugador", async () => {
-  const location = { pathname: "/lol/summoners/las/uno-123" };
-  let titulo = "Uno#123",
+  const location = { origin: "https://www.op.gg", pathname: "/lol/summoners/las/unouno-123" };
+  const url = location.origin + location.pathname;
+  let paginas;
+  let titulo = "Uno Uno#123",
     observar,
     pulsos = 0;
   const boton = {
@@ -13,13 +15,28 @@ test("Solo actualiza una vez por visita y espera a que coincida el nuevo jugador
     getClientRects: () => [{}],
   };
   const cabecera = { querySelector: (s) => (s === "h1" ? { textContent: titulo } : boton) };
-  const claves = ["location", "window", "document", "MutationObserver", "requestAnimationFrame"];
+  const claves = [
+    "location",
+    "window",
+    "document",
+    "MutationObserver",
+    "requestAnimationFrame",
+    "performance",
+  ];
   const previo = claves.map((k) => Object.getOwnPropertyDescriptor(globalThis, k));
   try {
     Object.assign(globalThis, {
       location,
-      window: { addEventListener() {} },
-      document: { querySelector: () => null, getElementById: () => cabecera },
+      window: {
+        addEventListener(tipo, fn) {
+          if (tipo === "pageshow") paginas = fn;
+        },
+      },
+      document: {
+        querySelector: (s) => (s.includes("canonical") ? { href: url } : { textContent: titulo }),
+        getElementById: () => cabecera,
+      },
+      performance: { getEntriesByType: () => [{ name: url }] },
       MutationObserver: class {
         constructor(f) {
           observar = f;
@@ -38,9 +55,13 @@ test("Solo actualiza una vez por visita y espera a que coincida el nuevo jugador
     observar();
     observar();
     assert.equal(pulsos, 2);
+    paginas({ persisted: false });
+    assert.equal(pulsos, 2);
+    paginas({ persisted: true });
+    assert.equal(pulsos, 3);
     location.pathname = "/lol/summoners/las/%ZZ";
     observar();
-    assert.equal(pulsos, 2);
+    assert.equal(pulsos, 3);
   } finally {
     claves.forEach((k, i) => {
       if (previo[i]) Object.defineProperty(globalThis, k, previo[i]);
